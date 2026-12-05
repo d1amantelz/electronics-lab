@@ -70,6 +70,12 @@ While a single `74HC595` output pin is rated up to `35 mA`, the **total continuo
 ![Pattern 10110010 LEDs](./img/proj12_pattern_10110010_leds.jpg)
 ![Pattern 10000000 LEDs](./img/proj12_pattern_10000000_leds.jpg)
 
+### Logic Analyzer Verification (`Saleae Logic 2`, `4 MS/s`)
+*Captured on an 8-channel USB logic analyzer (`D0` -> `DS`, `D1` -> `SH_CP` after the `SN74HC00N` Schmitt trigger, `D2` -> `ST_CP`): clean rectangular `SH_CP` clock pulses without contact bounce, level transitions on `DS`, and the final `ST_CP` latch strobe updating the `10101010` LED pattern:*
+
+![Project 12 Logic Analyzer Setup](./img/proj12_logic_analyzer_setup.jpg)
+![Project 12 Logic Analyzer Waveform](./img/proj12_logic_analyzer_waveform.png)
+
 ---
 
 ## 🛠️ Bench Notes
