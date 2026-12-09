@@ -29,6 +29,7 @@
 | `11` | [**Switch Debouncer & Schmitt Trigger**](./11-debouncer-schmitt-74hc00) | Two-phase bounce testbed (`74HC393`), RC low-pass network (`10 kΩ + 1 µF`), discrete Schmitt trigger synthesized from `SN74HC00N` (`10 kΩ / 47 kΩ` positive feedback, ~1.06V hysteresis), clean `+1` counting | [View](./11-debouncer-schmitt-74hc00#--working-hardware-photos) |
 | `12` | [**8-Bit Shift Register (SPI Bridge)**](./12-shift-register-74hc595) | Serial-to-parallel conversion (`74HC595`), dual-register latch isolation (`SH_CP` vs `ST_CP`), `SN74HC00N` debounced clock, `70 mA` package current budgeting (`470 Ω` × 8 LEDs), verified `10110010` & `10000000` patterns | [View](./12-shift-register-74hc595#--working-hardware-photos) |
 | `13` | [**1-Bit Full Adder**](./13-full-adder-74hc) | Combinational arithmetic across three ICs (`74HC86` XOR + `74HC08` AND + `74HC32` OR), odd-parity sum via cascaded XOR, shared `A ⊕ B` carry node, `10 kΩ` pull-up bit selectors, all `8` input combinations verified on `MB-102` | [View](./13-full-adder-74hc#--working-hardware-photos) |
+| `14` | [**4-Bit Controlled Adder–Subtractor**](./14-alu-adder-subtractor-74hc283) | Supervised 4-bit ALU core (`74HC283` ripple-carry adder + `74HC86` XOR invert stage), two's-complement subtraction (`A - B = A + B̄ + 1`), single `SUB` line driving both operand inversion and `C0`, inverted `C4` semantics as active-low borrow, 8 tactile inputs with `10 kΩ` pull-downs across two interlocked `MB-102` boards, 9 verification scenarios passed | [View](./14-alu-adder-subtractor-74hc283#--working-hardware-photos) |
 
 ---
 
@@ -48,6 +49,7 @@
 13. **Contact Bounce & Discrete Hysteresis:** Eliminating mechanical switch chatter (`5–20 ms`) by combining an RC integrator with positive resistive feedback across cascaded `NAND` inverters (`74HC00`), establishing distinct $V_{T+}$ and $V_{T-}$ thresholds to prevent threshold oscillation on slow edges.
 14. **Serial-to-Parallel Conversion & Latch Isolation (`74HC595`):** Separating bit shifting (`DS` + rising-edge `SH_CP`) from parallel output latching (`ST_CP`) to update 8 outputs flicker-free over 3 control lines, while respecting CMOS `70 mA` total package current limits and active-LOW `/MR` & `/OE` biasing.
 15. **Combinational Arithmetic & Multi-IC Gate Networks (`74HC86` + `74HC08` + `74HC32`):** Synthesizing a 1-bit full adder from cascaded odd-parity XOR stages (`Sum = A ⊕ B ⊕ Cin`) plus a shared-node carry branch (`Cout = A·B + Cin·(A ⊕ B)`), enforcing CMOS input discipline with `10 kΩ` pull-ups, and validating the design against an exhaustive 8-row truth table instead of a single happy-path test.
+16. **Adder–Subtractor Datapath & Two's Complement (`74HC283` + `74HC86`):** Converting a fixed 4-bit ripple-carry adder into a bidirectional ALU block by gating operand `B` through a `SUB`-controlled XOR invert stage and feeding the same `SUB` line into `C0`, so one line simultaneously flips the bits and injects the `+1`; reinterpreting `C4` as an active-low borrow flag in subtraction mode, and stitching the rails of mechanically interlocked `MB-102` boards with per-package `0.1 µF` decoupling.
 
 ---
 
